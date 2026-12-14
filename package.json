@@ -1,0 +1,12 @@
+{
+  "name": "flic-flac-2-0-tauri",
+  "private": true,
+  "version": "2.0.0",
+  "description": "FliC-FlaC 2.0 — Tauri v2 shell with a native ffmpeg engine",
+  "scripts": {
+    "dev": "cargo run --manifest-path src-tauri/Cargo.toml",
+    "build": "cargo build --release --manifest-path src-tauri/Cargo.toml",
+    "selftest": "cargo build --release --manifest-path src-tauri/Cargo.toml && src-tauri/target/release/flic-flac-2-0.exe --selftest",
+    "bundle": "npx --yes @tauri-apps/cli@^2 build"
+  }
+}

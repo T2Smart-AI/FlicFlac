@@ -1,0 +1,32 @@
+$meta
+  title = FliC-FlaC 2.0 — Tiny Portable Audio Converter Reborn
+  shortTitle = FliC-FlaC 2.0
+  description = Faithful web re-creation of FlicFlac 1.11 (WAV FLAC MP3 OGG APE M4A AAC)with 11 color themes, wandering music sprites, per-theme logos and format colors. Drag, drop, convert with colorful animated per-file and global progress bars, MP3 presets, OGG quality, FLAC compression, tagging, log console and batch ZIP download. 100 percent client-side via FFmpeg.
+  tags = audio, converter, wav, flac, mp3, ogg, ape, m4a, ffmpeg, tool, music
+  header
+    mode = minimal
+
+// Preset catalogue (mirrors FlicFlac.ini Presets + improved additions)
+mp3PresetList
+  Low Quality 96:CBR:96
+  Normal 128:CBR:128
+  CD Quality 192:CBR:192
+  Studio Quality 320:CBR:320
+  VBR Normal:VBR:4:32-320
+  VBR High Quality:VBR:2:64-320
+  VBR Extreme:VBR:0:128-320
+
+outputFormatList
+  FLAC
+  WAV
+  MP3
+  OGG
+  APE
+  M4A
+  OPUS
+
+// A tiny bit of perchance flavour for the subtitle line
+tagline
+  tiny portable audio converter, reborn for the web
+  drag, drop, done — WAV FLAC MP3 OGG APE M4A AAC in, magic out
+  faithful to v1.11, rebuilt with real progress bars

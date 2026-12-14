@@ -1,4 +1,13 @@
-/dev
-/FlicFlac.exe
-/Log.log
-/~Outliner.ahk
+# build output
+src-tauri/target/
+src-tauri/gen/
+
+# tools
+node_modules/
+
+# local files
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

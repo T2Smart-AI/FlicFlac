@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FliC-FlaC 2.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' ipc: http://ipc.localhost https:; img-src 'self' https: data: blob: asset: http://asset.localhost; media-src 'self' asset: http://asset.localhost data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; font-src 'self' data:">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<div id="spritesEl" aria-hidden="true"></div>
+<div class="wrap">
+  <div class="menubar" id="menubar">
+    <button class="mbtn" data-menu="file">File</button>
+    <button class="mbtn" data-menu="edit">Edit</button>
+    <button class="mbtn" data-menu="options">Options</button>
+    <button class="mbtn" data-menu="help">Help</button>
+    <span class="mpill" id="outModePill" title="where converted files go">output: next to source</span>
+  </div>
+  <div class="topbar">
+    <div class="logo">
+      <span id="logoMark"></span>
+      <div><b><span id="brandGrad">FliC-FlaC</span></b> <span class="ver">2.0</span><div class="sub" id="subEl">tiny portable audio converter, reborn for the desktop</div></div>
+    </div>
+    <div class="sp"></div>
+    <button class="icobtn" id="themeBtn" title="choose a color theme">theme</button>
+    <button class="icobtn" id="aboutBtn" title="about">about</button>
+    <button class="icobtn" id="menuBtn" title="settings menu (F8 / right-click)">menu</button>
+    <div id="themePanel" hidden></div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2><b>1 · Source</b> — files and queue</h2>
+      <div class="hint">Faithful methods: Select button, drag files or folders onto it, or drop straight onto a format card. Folders are expanded recursively. Video files welcome — their audio is extracted.</div>
+      <div class="drop" id="dropEl">
+        <div class="big"><u>S</u>elect or Drop Files</div>
+        <div class="small">WAV · FLAC · MP3 · OGG · APE · M4A · AAC · OPUS · MP4/MKV/WEBM extract · click or drag here</div>
+        <div class="kbd"><span class="pill">multi-select OK</span><span class="pill">folders OK</span><span class="pill">right-click = menu</span><span class="pill">F8 = menu</span></div>
+      </div>
+      <div class="rowbtns">
+        <button class="btn" id="addBtn">add files</button>
+        <button class="btn ghost" id="folderBtn">add folder</button>
+        <button class="btn ghost" id="wipeBtn">remove done</button>
+        <button class="btn ghost danger" id="clearBtn">clear</button>
+      </div>
+      <div class="outrow">
+        <span class="lbl">output goes to</span>
+        <b id="outModeText">the folder of each source file</b>
+        <span style="flex:1"></span>
+        <button class="btn ghost mini" id="outChooseBtn">choose folder…</button>
+        <button class="btn ghost mini" id="outOpenBtn">open</button>
+      </div>
+      <input type="file" id="importFile" accept="application/json" hidden>
+      <ul id="queueEl"></ul>
+      <div class="empty" id="emptyEl">queue is empty — add audio and each file gets its own colourful animated progress bar</div>
+      <div class="gwrap">
+        <h2><b>Global progress</b> — whole batch</h2>
+        <div class="gbar"><i id="gBar"></i><span id="gTxt">idle — add audio files to begin</span></div>
+        <div class="gstats" id="gStats">global progress <b>0%</b> · per-file bars above are individually coloured and animated</div>
+        <div class="rowbtns">
+          <button class="btn primary" id="convertBtn">convert now</button>
+          <button class="btn danger" id="stopBtn" disabled>stop</button>
+          <button class="btn ghost" id="zipBtn">download all as zip</button>
+          <span class="pill" id="countEl">queue empty</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><b>2 · Target</b> — pick output format</h2>
+      <div class="hint">Same map as v1.11, one pass, no temp WAV. New M4A and OPUS outputs added.</div>
+      <div class="fgrid" id="fmtGrid"></div>
+
+      <div class="set">
+        <div class="field full"><label>MP3 preset (classic menu)</label><select id="presetSel"></select></div>
+        <div class="field full" id="mp3Box">
+          <label>MP3 encoding mode</label>
+          <div class="rowbtns" style="margin:0 0 8px">
+            <button class="btn ghost" id="cbrBtn">CBR</button>
+            <button class="btn ghost" id="vbrBtn">VBR</button>
+          </div>
+          <div id="kbpsRow"><label>bitrate · <span id="kbpsVal">192 kbps</span></label><input type="range" id="kbps" min="64" max="320" step="32"></div>
+          <div id="vbrRow"><label>quality · <span id="vbrVal"></span></label><input type="range" id="vbr" min="0" max="9" step="1"></div>
+        </div>
+        <div class="field" id="oggBox"><label>OGG quality · <span id="oggVal"></span></label><input type="range" id="oggQ" min="0" max="10" step="1"></div>
+        <div class="field" id="flacBox"><label>FLAC level · <span id="flacVal"></span></label><input type="range" id="flacQ" min="0" max="8" step="1"></div>
+        <div class="field" id="apeBox"><label>APE level</label><select id="apeQ"><option value="1000">1000 fast</option><option value="2000">2000 normal</option><option value="3000">3000 high</option><option value="4000">4000 higher</option><option value="5000">5000 insane</option></select><div class="hint" id="apeVal" style="margin:4px 0 0">2000</div></div>
+        <div class="field" id="m4aBox"><label>AAC bitrate · <span id="aacVal"></span></label><input type="range" id="aacQ" min="64" max="320" step="32"><label style="margin-top:8px">OPUS bitrate · <span id="opusVal"></span></label><input type="range" id="opusQ" min="32" max="256" step="32"></div>
+        <div class="field"><label>Sample rate</label><select id="sr"><option value="0">keep source</option><option value="44100">44100 Hz CD</option><option value="48000">48000 Hz video</option><option value="22050">22050 Hz small</option><option value="96000">96000 Hz hi-res</option></select><div class="hint" id="srVal" style="margin:4px 0 0"></div></div>
+        <div class="field"><label>Channels</label><select id="ch"><option value="0">keep source</option><option value="1">mono</option><option value="2">stereo</option></select></div>
+        <div class="field"><label>Parallel workers · <span id="wkVal"></span></label><select id="workers"><option value="1">1 worker</option><option value="2">2 workers</option><option value="3">3 workers</option><option value="4">4 workers</option><option value="5">5 workers</option><option value="6">6 workers</option></select><div class="hint" style="margin:4px 0 0">one worker = one ffmpeg process · more workers need more CPU</div></div>
+        <div class="field"><label>Volume · <span id="volVal">100%</span></label><input type="range" id="vol" min="10" max="200" step="5"></div>
+        <div class="field"><label>Options</label><label class="chk"><input type="checkbox" id="norm"> loudness normalize</label></div>
+        <div class="field"><label>ID3 artist tag</label><input type="text" id="artist" placeholder="artist name (empty = none)"></div>
+        <div class="field"><label>Year tag</label><div style="display:flex;gap:8px;align-items:center"><label class="chk"><input type="checkbox" id="yearAuto"> auto</label><input type="text" id="year" inputmode="numeric"></div></div>
+      </div>
+
+      <div class="checks">
+        <label class="chk"><input type="checkbox" id="delChk"> delete input after convert</label>
+        <label class="chk"><input type="checkbox" id="autoChk" checked> auto-download results</label>
+        <label class="chk"><input type="checkbox" id="abortChk" checked> abort batch on first error</label>
+        <label class="chk"><input type="checkbox" id="suppChk"> suppress error dialogs</label>
+        <label class="chk"><input type="checkbox" id="ptChk" checked> keep source tags</label>
+        <label class="chk"><input type="checkbox" id="paChk" checked> copy cover art</label>
+      </div>
+
+      <details class="log" id="logBox"><summary>engine log — exact ffmpeg commands, like classic DebugMode</summary><pre id="logEl"></pre></details>
+      <div class="foot">Original FlicFlac 1.11 by Danny Ben Shitrit · codecs: flac · lame · oggenc/oggdec · MAC · faad · engine: native ffmpeg (portable, offline, disk to disk)</div>
+    </div>
+  </div>
+</div>
+
+<script>
+if (window.__FLICFLAC_SELFTEST__) {
+  const report = (msg) => {
+    try {
+      window.__TAURI__.core.invoke('selftest_report', {
+        ok: false,
+        payload: JSON.stringify({ ok: false, error: String(msg) }),
+      });
+    } catch (e) { /* shell timeout reports it */ }
+  };
+  window.addEventListener('error', (e) => report('page error: ' + (e.message || e.type)));
+  window.addEventListener('unhandledrejection', (e) => report('rejection: ' + String((e.reason && e.reason.message) || e.reason)));
+}
+</script>
+<script type="module">
+import { boot } from './src/app.js';
+boot();
+if (window.__FLICFLAC_SELFTEST__) import('./src/selftest.js').then((m) => m.run());
+</script>
+</body>
+</html>
