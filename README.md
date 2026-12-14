@@ -166,7 +166,7 @@ The app starts, writes a 1 s tone, converts it to MP3, FLAC, WAV, OGG, M4A and O
 │  ├─ src/files.rs         dialogs, folder scan, byte transfer, temp files
 │  ├─ capabilities/        what the page may call
 │  └─ ffmpeg.exe           engine that is bundled with the build
-├─ release/Flic-Flac-2.0/  ready portable build (app exe + ffmpeg.exe)
+├─ release/Flic-Flac-2.0/  ready portable build (app exe, ffmpeg.exe, screenshot.png)
 ├─ reference/              the original 2.0 web-app source, before the port
 ├─ docs/                   build notes and publishing steps
 ├─ LICENSE
